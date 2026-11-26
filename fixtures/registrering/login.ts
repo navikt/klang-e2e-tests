@@ -1,5 +1,6 @@
-import type { Page } from '@playwright/test';
+import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { UI_DOMAIN } from '@/config/env';
+import { dismissConsentBanner } from '@/fixtures/consent';
 
 const MAX_LOGIN_ATTEMPTS = 3;
 
@@ -61,4 +62,21 @@ export const checkLoggedIn = async (page: Page) => {
   } catch {
     return false;
   }
+};
+
+export interface LoggedInSession {
+  context: BrowserContext;
+  page: Page;
+}
+
+/** Logs in as the given user in a new context, without touching the shared storage state of the default user. */
+export const logInInNewContext = async (browser: Browser, id: string): Promise<LoggedInSession> => {
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  const page = await context.newPage();
+
+  await page.goto(`${UI_DOMAIN}/nb/klage/alderspensjon/begrunnelse`, { waitUntil: 'domcontentloaded' });
+  await logIn(page, id);
+  await dismissConsentBanner(page, context);
+
+  return { context, page };
 };

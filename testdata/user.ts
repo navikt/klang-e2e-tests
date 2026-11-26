@@ -9,3 +9,10 @@ export const TEST_USER: User = {
   firstName: 'AKTUELL',
   lastName: 'PAUSEFISK',
 };
+
+/** A second user, who must not have access to TEST_USER's cases. */
+export const FALSK_ONKEL: User = {
+  id: '17887799784',
+  firstName: 'FALSK',
+  lastName: 'ONKEL',
+};
