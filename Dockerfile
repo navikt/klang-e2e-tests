@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/playwright:v1.66.0-resolute
+FROM mcr.microsoft.com/playwright:v1.66.1-resolute
 
 ENV NODE_ENV=test
 ENV FORCE_COLOR=0
